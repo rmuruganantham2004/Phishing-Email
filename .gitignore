@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+models/*.pkl
+data/*.csv
+dataset.csv
+.DS_Store
+.venv/
+env/
+venv/
+node_modules/
+.gemini/

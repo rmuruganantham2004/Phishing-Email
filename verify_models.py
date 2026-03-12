@@ -39,6 +39,8 @@ def test_prediction(email_text):
 if __name__ == "__main__":
     phishing_email = "URGENT: Your bank account is locked. Click here to verify: http://secure-bank-verify.com"
     safe_email = "Hey, are we still on for the meeting tomorrow? Let me know."
+    professional_email = "Subject: Project Review for Marketing Campaign. Hi Team, please review the attached proposal for the upcoming marketing campaign and provide your feedback by end of day. Thanks!"
     
     test_prediction(phishing_email)
     test_prediction(safe_email)
+    test_prediction(professional_email)
