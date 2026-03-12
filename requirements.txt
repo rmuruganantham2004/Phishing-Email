@@ -1,0 +1,9 @@
+scikit-learn
+pandas
+nltk
+fastapi
+uvicorn
+jinja2
+python-multipart
+matplotlib
+seaborn

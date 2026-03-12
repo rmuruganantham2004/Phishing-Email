@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard AI | Phishing Detection Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PhishGuard AI</h1>
+            <p>Advanced Machine Learning for Phishing Email Detection</p>
+        </header>
+
+        <main class="card">
+            <form action="/predict" method="post">
+                <textarea name="email_text" placeholder="Paste the email content here to analyze..." required>{{ result.text if result else '' }}</textarea>
+                <button type="submit">Analyze Email Content</button>
+            </form>
+
+            {% if result %}
+            <div class="result-section">
+                <div class="status-badge {{ 'status-phishing' if result.is_phishing else 'status-safe' }}">
+                    {{ '⚠️ HIGH RISK DETECTED' if result.is_phishing else '✅ NO RISK DETECTED' }}
+                </div>
+                
+                <h2>Analysis Breakdown</h2>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">The AI has determined that this email has a <strong>{{ result.probability }}%</strong> probability of being a phishing attempt.</p>
+
+                <div class="metrics">
+                    <div class="metric-card">
+                        <div class="metric-value" style="color: {{ 'var(--danger)' if result.nb_prob > 50 else 'var(--success)' }}">
+                            {{ result.nb_prob }}%
+                        </div>
+                        <div class="metric-label">Naive Bayes</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" style="color: {{ 'var(--danger)' if result.svm_prob > 50 else 'var(--success)' }}">
+                            {{ result.svm_prob }}%
+                        </div>
+                        <div class="metric-label">SVM</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" style="color: {{ 'var(--danger)' if result.rf_prob > 50 else 'var(--success)' }}">
+                            {{ result.rf_prob }}%
+                        </div>
+                        <div class="metric-label">Random Forest</div>
+                    </div>
+                </div>
+
+                <div class="feature-list">
+                    <h3>Key Indicators</h3>
+                    <div class="feature-item">
+                        <span class="feature-name">URLs Detected</span>
+                        <span>{{ result.features.url_count }}</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-name">Suspicious Keywords</span>
+                        <span>{{ result.features.keyword_count }}</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-name">Obfuscated Sender Email</span>
+                        <span>{{ 'Yes' if result.features.has_at_symbol else 'No' }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </main>
+
+        <footer style="margin-top: 3rem; text-align: center; color: var(--text-secondary); font-size: 0.8rem;">
+            &copy; 2026 PhishGuard AI. Powered by Scikit-Learn and FastAPI.
+        </footer>
+    </div>
+</body>
+</html>
